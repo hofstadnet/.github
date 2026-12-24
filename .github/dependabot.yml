@@ -3,7 +3,8 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    # Malene i workflow-templates/ også, så de følger arbeidsflytene i samme PR
+    directories: ["/", "/workflow-templates"]
     schedule:
       interval: monthly
     labels: ["dependencies"]

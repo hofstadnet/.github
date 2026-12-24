@@ -39,3 +39,14 @@ jobs:
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false
+
+      # Malene skal bruke samme SHA og versjon som arbeidsflytene her (AGENTS.md)
+      - name: Malene følger arbeidsflytene
+        run: |
+          uses() { grep -hoE 'uses: +[^ ]+@.*' "$@" | sed -E 's/^uses: +//' | sort -u; }
+          diff=$(comm -23 <(uses workflow-templates/*.yml) <(uses .github/workflows/*.yml))
+          if [ -n "$diff" ]; then
+            echo "::error::Disse i workflow-templates/ har en annen versjon enn i .github/workflows/:"
+            echo "$diff"
+            exit 1
+          fi

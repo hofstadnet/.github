@@ -10,5 +10,5 @@ Felles filer for repoene i hofstadnet. Retningslinjene står i
 | `workflow-templates/` | Arbeidsflytmaler under Actions → New workflow |
 | `.github/workflows/` | Sjekkene for dette repoet: `workflow-security`, `dependency-review`, CodeQL, Scorecard og automatisk merge av Dependabot |
 
-Dependabot oppdaterer arbeidsflytene i `.github/workflows/`, men ikke malene i `workflow-templates/`. Når Dependabot
-oppdaterer en action her, oppdateres de samme SHA-ene i malene i samme pull request.
+Dependabot oppdaterer både arbeidsflytene i `.github/workflows/` og malene i `workflow-templates/` i samme pull request.
+Sjekken `workflow-security` stopper en pull request der malene har andre versjoner enn arbeidsflytene.
